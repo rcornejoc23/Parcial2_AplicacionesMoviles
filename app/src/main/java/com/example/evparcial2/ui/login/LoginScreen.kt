@@ -27,7 +27,6 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.evparcial2.EvParcialApp
 import com.example.evparcial2.data.local.UsuarioEntity
 import com.example.evparcial2.ui.comun.aplicacion
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,7 +42,14 @@ data class LoginUiState(
     val ingresado: UsuarioEntity? = null
 )
 
-class LoginViewModel(private val app: EvParcialApp) : ViewModel() {
+/**
+ * Recibe funciones en vez de la app completa para poder probarlo con datos falsos
+ * en los tests unitarios (sin Room ni Android).
+ */
+class LoginViewModel(
+    private val autenticar: suspend (usuario: String, clave: String) -> UsuarioEntity?,
+    private val iniciarSesion: (UsuarioEntity) -> Unit
+) : ViewModel() {
     private val _estado = MutableStateFlow(LoginUiState())
     val estado = _estado.asStateFlow()
 
@@ -58,11 +64,11 @@ class LoginViewModel(private val app: EvParcialApp) : ViewModel() {
         }
         _estado.update { it.copy(cargando = true) }
         viewModelScope.launch {
-            val usuario = app.repositorio.login(actual.usuario, actual.clave)
+            val usuario = autenticar(actual.usuario, actual.clave)
             if (usuario == null) {
                 _estado.update { it.copy(cargando = false, error = "Usuario o contraseña incorrectos") }
             } else {
-                app.iniciarSesion(usuario)
+                iniciarSesion(usuario)
                 _estado.update { LoginUiState(ingresado = usuario) }
             }
         }
@@ -72,9 +78,18 @@ class LoginViewModel(private val app: EvParcialApp) : ViewModel() {
 }
 
 @Composable
-fun LoginScreen(onIngreso: (UsuarioEntity) -> Unit) {
+private fun loginViewModel(): LoginViewModel {
     val app = aplicacion()
-    val vm: LoginViewModel = viewModel(factory = viewModelFactory { initializer { LoginViewModel(app) } })
+    return viewModel(factory = viewModelFactory {
+        initializer { LoginViewModel(app.repositorio::login, app::iniciarSesion) }
+    })
+}
+
+@Composable
+fun LoginScreen(
+    onIngreso: (UsuarioEntity) -> Unit,
+    vm: LoginViewModel = loginViewModel()
+) {
     val estado by vm.estado.collectAsState()
 
     LaunchedEffect(estado.ingresado) {

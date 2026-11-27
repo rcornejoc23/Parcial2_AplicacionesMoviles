@@ -31,11 +31,11 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.evparcial2.EvParcialApp
 import com.example.evparcial2.data.local.EstadoVenta
 import com.example.evparcial2.data.local.VentaResumen
 import com.example.evparcial2.ui.comun.TarjetaVenta
 import com.example.evparcial2.ui.comun.aplicacion
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -43,8 +43,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 
-class BandejaViewModel(app: EvParcialApp) : ViewModel() {
-    val nombre = app.usuarioActual.value?.nombre.orEmpty()
+/** Recibe el flujo de ventas directamente para poder probar el filtro sin Room. */
+class BandejaViewModel(
+    val nombre: String,
+    ventasRecibidas: Flow<List<VentaResumen>>
+) : ViewModel() {
 
     private val _busqueda = MutableStateFlow("")
     val busqueda = _busqueda.asStateFlow()
@@ -54,7 +57,7 @@ class BandejaViewModel(app: EvParcialApp) : ViewModel() {
     val filtro = _filtro.asStateFlow()
 
     val ventas: StateFlow<List<VentaResumen>?> =
-        combine(app.repositorio.ventasRecibidas, _busqueda, _filtro) { todas, texto, estado ->
+        combine(ventasRecibidas, _busqueda, _filtro) { todas, texto, estado ->
             val q = texto.trim().lowercase()
             todas.filter { v ->
                 (estado == null || v.estado == estado.codigo) &&
@@ -78,7 +81,9 @@ fun BandejaScreen(
     onSalir: () -> Unit
 ) {
     val app = aplicacion()
-    val vm: BandejaViewModel = viewModel(factory = viewModelFactory { initializer { BandejaViewModel(app) } })
+    val vm: BandejaViewModel = viewModel(factory = viewModelFactory { initializer {
+        BandejaViewModel(app.usuarioActual.value?.nombre.orEmpty(), app.repositorio.ventasRecibidas)
+    } })
     val ventas by vm.ventas.collectAsState()
     val busqueda by vm.busqueda.collectAsState()
     val filtro by vm.filtro.collectAsState()
