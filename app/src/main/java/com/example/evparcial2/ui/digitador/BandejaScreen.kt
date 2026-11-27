@@ -52,7 +52,7 @@ class BandejaViewModel(
     private val _busqueda = MutableStateFlow("")
     val busqueda = _busqueda.asStateFlow()
 
-    /** Por defecto se muestran las pendientes, que es lo que el encargado debe revisar. */
+    /** Por defecto se muestran las pendientes, que es lo que el administrador debe revisar. */
     private val _filtro = MutableStateFlow<EstadoVenta?>(EstadoVenta.EN_REVISION)
     val filtro = _filtro.asStateFlow()
 
@@ -72,7 +72,7 @@ class BandejaViewModel(
     fun onFiltro(estado: EstadoVenta?) { _filtro.value = estado }
 }
 
-/** Lista de ventas recibidas por el encargado de digitación, con filtro y búsqueda. */
+/** Lista de ventas recibidas por el administrador, con filtro y búsqueda. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BandejaScreen(

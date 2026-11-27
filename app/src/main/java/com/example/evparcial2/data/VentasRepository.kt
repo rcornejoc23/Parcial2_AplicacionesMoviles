@@ -164,7 +164,7 @@ class VentasRepository(
     }
 
     /**
-     * Decisión del encargado de digitación: aprobar, observar o rechazar.
+     * Decisión del administrador: aprobar, observar o rechazar.
      * Al aprobar se genera la comisión simulada según el convenio.
      */
     suspend fun resolver(
