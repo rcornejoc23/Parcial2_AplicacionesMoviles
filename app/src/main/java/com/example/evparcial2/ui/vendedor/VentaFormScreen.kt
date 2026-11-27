@@ -142,14 +142,14 @@ fun VentaFormScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            // Si el encargado la devolvió, mostramos qué hay que corregir
+            // Si el administrador la devolvió, mostramos qué hay que corregir
             if (uiState.estado == EstadoVenta.OBSERVADA && !uiState.observacionRevisor.isNullOrBlank()) {
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(Modifier.padding(12.dp)) {
-                        Text("Observación del encargado", style = MaterialTheme.typography.titleSmall)
+                        Text("Observación del administrador", style = MaterialTheme.typography.titleSmall)
                         Text(uiState.observacionRevisor!!)
                     }
                 }

@@ -8,14 +8,14 @@ Kotlin + Jetpack Compose, MVVM, Room, Navigation, StateFlow, CameraX/ML Kit y un
 ```
 Login ─┬─ 1. Vendedor ──── Registrar venta ──── Enviar venta (En revisión) ──┐
        │                                                                     ├─► Room
-       └─ 2. Encargado ─── Lista de ventas ──── Validar operación ───────────┘
-          de digitación     (filtrar/buscar)     (Aprobar / Observar / Rechazar)
+       └─ 2. Administrador ─ Lista de ventas ── Validar operación ───────────┘
+                              (filtrar/buscar)   (Aprobar / Observar / Rechazar)
 ```
 
 | Perfil | Usuario | Contraseña |
 |---|---|---|
 | Vendedor | `vendedor1` / `vendedor2` | `venta123` |
-| Encargado de digitación | `digitador` | `revisa123` |
+| Administrador | `digitador` | `revisa123` |
 
 Credenciales ficticias, cargadas al crear la base (`AppDatabase.kt`).
 
@@ -26,9 +26,9 @@ Credenciales ficticias, cargadas al crear la base (`AppDatabase.kt`).
 - **Escanear QR** del comprobante (CameraX + ML Kit): queda como respaldo y, si el código de
   autorización está vacío, se completa con lo leído.
 - **Guardar borrador** o **Enviar venta** → estado *En revisión*.
-- Si el encargado la **observa**, ve el motivo, la corrige y la reenvía.
+- Si el administrador la **observa**, ve el motivo, la corrige y la reenvía.
 
-### 2. Encargado de digitación
+### 2. Administrador
 - **Ventas recibidas:** filtro por estado y búsqueda por cliente, RUT, vendedor o código.
 - **Detalle:** revisa el comprobante y el QR, y usa **Validar código** (formato y que no esté duplicado).
 - **Validar operación:** *Aprobar* (validada), *Observar* (requiere corrección) o *Rechazar* (inválida).
@@ -71,10 +71,10 @@ com.example.evparcial2/
 ## Cómo probar
 
 1. Entrar como vendedor, registrar una venta con foto y enviarla.
-2. Salir y entrar como encargado: la venta aparece en *En revisión*.
+2. Salir y entrar como administrador: la venta aparece en *En revisión*.
 3. Validar el código y **Observar** con un motivo.
 4. Volver como vendedor: corregir y reenviar.
-5. Como encargado, **Aprobar**: el historial muestra todos los cambios y la comisión aparece en *Comisiones*.
+5. Como administrador, **Aprobar**: el historial muestra todos los cambios y la comisión aparece en *Comisiones*.
 6. Cerrar la app y volver a abrirla: los datos siguen ahí (Room).
 
 Solo se usan datos ficticios (clientes, montos, códigos y QR de prueba).

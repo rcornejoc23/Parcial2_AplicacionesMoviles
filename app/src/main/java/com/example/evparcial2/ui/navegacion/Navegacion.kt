@@ -62,7 +62,7 @@ fun Navegacion(nav: NavHostController = rememberNavController()) {
             VentaFormScreen(ventaId = id, onListo = { nav.popBackStack() })
         }
 
-        // 2. Encargado de digitación
+        // 2. Administrador
         composable(Rutas.BANDEJA) {
             BandejaScreen(
                 onAbrirVenta = { nav.navigate(Rutas.detalle(it)) },

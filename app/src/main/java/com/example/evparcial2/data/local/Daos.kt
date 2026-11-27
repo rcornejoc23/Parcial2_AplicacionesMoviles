@@ -105,7 +105,7 @@ interface VentaDao {
     @Query("$SELECT_RESUMEN WHERE v.vendedorId = :vendedorId ORDER BY v.actualizadaEn DESC")
     fun ventasDeVendedor(vendedorId: Long): Flow<List<VentaResumen>>
 
-    /** El encargado no ve los borradores: solo lo que el vendedor ya envió. */
+    /** El administrador no ve los borradores: solo lo que el vendedor ya envió. */
     @Query("$SELECT_RESUMEN WHERE v.estado != 'BORRADOR' ORDER BY v.actualizadaEn DESC")
     fun ventasRecibidas(): Flow<List<VentaResumen>>
 

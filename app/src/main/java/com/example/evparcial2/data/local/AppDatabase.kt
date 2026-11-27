@@ -37,7 +37,7 @@ abstract class AppDatabase : RoomDatabase() {
  * Usuarios de demostración (usuario / clave):
  *   vendedor1 / venta123   -> Vendedor
  *   vendedor2 / venta123   -> Vendedor
- *   digitador / revisa123  -> Encargado de digitación
+ *   digitador / revisa123  -> Administrador
  */
 private object DatosIniciales : RoomDatabase.Callback() {
     override fun onCreate(db: SupportSQLiteDatabase) {

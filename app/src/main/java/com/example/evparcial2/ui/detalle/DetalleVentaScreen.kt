@@ -198,7 +198,7 @@ private fun DatosVenta(v: VentaResumen) {
             Fila("Código autorización", v.codigoAutorizacion.ifBlank { "—" })
             v.contenidoQr?.let { Fila("QR de respaldo", it) }
             if (v.observacionVendedor.isNotBlank()) Fila("Obs. vendedor", v.observacionVendedor)
-            v.observacionRevisor?.let { Fila("Obs. encargado", it) }
+            v.observacionRevisor?.let { Fila("Obs. administrador", it) }
             Fila("Última actualización", fechaHora(v.actualizadaEn))
         }
     }

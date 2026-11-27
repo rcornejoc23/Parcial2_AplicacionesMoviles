@@ -95,7 +95,7 @@ private suspend fun cargarReducida(ruta: String): ImageBitmap? = withContext(Dis
         ?.asImageBitmap()
 }
 
-/** Tarjeta de una venta en las listas del vendedor y del encargado. */
+/** Tarjeta de una venta en las listas del vendedor y del administrador. */
 @Composable
 fun TarjetaVenta(
     venta: com.example.evparcial2.data.local.VentaResumen,

@@ -35,7 +35,7 @@ import kotlinx.coroutines.flow.stateIn
 class ComisionesViewModel(app: EvParcialApp) : ViewModel() {
     private val usuario = app.usuarioActual.value
 
-    /** El vendedor ve solo lo suyo; el encargado ve el resumen de todos. */
+    /** El vendedor ve solo lo suyo; el administrador ve el resumen de todos. */
     val filas = app.repositorio.comisionesPorVendedor
         .map { lista -> if (usuario?.rol == Roles.DIGITADOR) lista else lista.filter { it.vendedorId == usuario?.id } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
