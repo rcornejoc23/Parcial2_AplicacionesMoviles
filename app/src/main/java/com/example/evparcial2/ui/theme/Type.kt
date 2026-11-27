@@ -6,7 +6,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Tipografía deportiva: texto limpio y botones en negrita con tracking amplio.
+// Tipografía: texto limpio y botones en negrita para que las acciones se distingan.
 val Typography = Typography(
     bodyLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,

@@ -1,29 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Zapatilla: capellada blanca, franja infrarrojo, suela volt -->
+<!-- Boleta blanca con líneas y un check verde (venta validada) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Capellada -->
+    <!-- Boleta con borde inferior dentado -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M27,64 L27.5,45 Q28,40.5 32.5,40.5 L37.5,40.5 Q40.5,40.5 41.5,43.5 L43,47.5 Q45,51 49.5,51.8 L60,53.6 Q68,55 74,57 L81,59.4 Q86,61.2 86,64 Z" />
-    <!-- Franja lateral -->
+        android:pathData="M38,32h32v40l-4,-3l-4,3l-4,-3l-4,3l-4,-3l-4,3l-4,-3l-4,3z" />
+    <!-- Líneas de texto -->
     <path
-        android:fillColor="#D93A1A"
-        android:pathData="M34,60.5 Q48,49 68,56.2 L66.5,59.2 Q49,53.8 36.5,62.5 Z" />
-    <!-- Cordones -->
+        android:fillColor="#9CB3D6"
+        android:pathData="M43,39h22v3h-22z M43,46h22v3h-22z M43,53h14v3h-14z" />
+    <!-- Check de validación -->
     <path
-        android:strokeColor="#16161A"
-        android:strokeWidth="1.6"
+        android:fillColor="#2E7D5B"
+        android:pathData="M68,58m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.6"
         android:strokeLineCap="round"
-        android:pathData="M46.5,54 L49,51.2 M51,55 L53.5,52.4 M55.5,55.8 L58,53.4" />
-    <!-- Suela -->
-    <path
-        android:fillColor="#C6F432"
-        android:pathData="M24,63 L88,63 Q89.5,63 89.5,64.5 L89.5,67.5 Q89.5,71 86,71 L27.5,71 Q24,71 24,67.5 Z" />
-    <path
-        android:fillColor="#5916161A"
-        android:pathData="M30,67 L84,67 L84,68 L30,68 Z" />
+        android:strokeLineJoin="round"
+        android:pathData="M63.5,58.5l3,3l6,-6.5" />
 </vector>

@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Paleta "Suela Urbana" -->
-    <color name="carbon">#FF16161A</color>
-    <color name="hueso">#FFF6F5F2</color>
-    <color name="infrarrojo">#FFD93A1A</color>
-    <color name="volt">#FFC6F432</color>
-    <color name="noche">#FF111113</color>
+    <!-- Paleta "Gestión de Ventas" -->
+    <color name="azul_marino">#FF0D3B78</color>
+    <color name="azul_medio">#FF1E5AA8</color>
+    <color name="fondo_claro">#FFF7F9FC</color>
+    <color name="verde">#FF2E7D5B</color>
 
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>

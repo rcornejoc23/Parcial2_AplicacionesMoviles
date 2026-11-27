@@ -10,80 +10,80 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
-// Modo claro: botones carbón, acentos infrarrojo, fondo hueso.
+// Modo claro: botones azul marino sobre fondo claro, tarjetas celestes.
 private val LightColorScheme = lightColorScheme(
-    primary = Carbon,
+    primary = AzulMarino,
     onPrimary = Blanco,
-    primaryContainer = Asfalto,
-    onPrimaryContainer = Blanco,
+    primaryContainer = AzulClaro,
+    onPrimaryContainer = TextoOscuro,
 
-    secondary = Infrarrojo,
+    secondary = AzulMedio,
     onSecondary = Blanco,
-    secondaryContainer = InfrarrojoSuave,
-    onSecondaryContainer = Carbon,
+    secondaryContainer = Celeste,
+    onSecondaryContainer = TextoOscuro,
 
-    tertiary = VoltOscuro,
+    tertiary = Verde,
     onTertiary = Blanco,
-    tertiaryContainer = Volt,
-    onTertiaryContainer = Carbon,
+    tertiaryContainer = VerdeSuave,
+    onTertiaryContainer = TextoOscuro,
 
-    background = Hueso,
-    onBackground = Carbon,
-    surface = Hueso,
-    onSurface = Carbon,
-    surfaceVariant = Caja,
-    onSurfaceVariant = Grafito,
+    background = FondoClaro,
+    onBackground = TextoOscuro,
+    surface = FondoClaro,
+    onSurface = TextoOscuro,
+    surfaceVariant = Celeste,
+    onSurfaceVariant = GrisTexto,
     surfaceContainerLowest = Blanco,
     surfaceContainerLow = Blanco,
-    surfaceContainer = Caja,
-    surfaceContainerHigh = Caja,
-    surfaceContainerHighest = Blanco,
+    surfaceContainer = Celeste,
+    surfaceContainerHigh = Celeste,
+    surfaceContainerHighest = AzulClaro,
 
-    outline = Grafito,
-    outlineVariant = CajaOscura,
+    outline = GrisTexto,
+    outlineVariant = GrisBorde,
 
     error = ErrorRojo,
     onError = Blanco
 )
 
-// Modo oscuro: botones volt sobre fondo noche.
+// Modo oscuro: azul suave sobre fondo noche.
 private val DarkColorScheme = darkColorScheme(
-    primary = Volt,
-    onPrimary = Carbon,
-    primaryContainer = VoltOscuro,
-    onPrimaryContainer = VoltSuave,
+    primary = AzulNoche,
+    onPrimary = NocheAzul,
+    primaryContainer = AzulMarino,
+    onPrimaryContainer = TextoNoche,
 
-    secondary = InfrarrojoClaro,
-    onSecondary = Carbon,
-    secondaryContainer = Infrarrojo,
-    onSecondaryContainer = Blanco,
+    secondary = AzulNoche,
+    onSecondary = NocheAzul,
+    secondaryContainer = NocheContenedorAlto,
+    onSecondaryContainer = TextoNoche,
 
-    tertiary = InfrarrojoClaro,
-    onTertiary = Carbon,
+    tertiary = VerdeSuave,
+    onTertiary = NocheAzul,
 
-    background = Noche,
-    onBackground = Niebla,
-    surface = Noche,
-    onSurface = Niebla,
+    background = NocheAzul,
+    onBackground = TextoNoche,
+    surface = NocheAzul,
+    onSurface = TextoNoche,
     surfaceVariant = NocheContenedor,
-    onSurfaceVariant = NieblaTenue,
-    surfaceContainerLowest = Noche,
+    onSurfaceVariant = TextoNocheTenue,
+    surfaceContainerLowest = NocheAzul,
     surfaceContainerLow = NocheSuperficie,
     surfaceContainer = NocheSuperficie,
     surfaceContainerHigh = NocheContenedor,
     surfaceContainerHighest = NocheContenedorAlto,
 
-    outline = NieblaTenue,
-    outlineVariant = Grafito,
+    outline = TextoNocheTenue,
+    outlineVariant = NocheContenedorAlto,
 
     error = ErrorRojoClaro,
-    onError = Carbon
+    onError = NocheAzul
 )
 
 @Composable
 fun EvParcial2Theme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Desactivado para que se use la paleta de la tienda
+    // Desactivado para que se use la paleta de la app
     // en vez de los colores del fondo de pantalla del teléfono.
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
