@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
@@ -16,7 +17,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         HistorialEntity::class,
         ComisionEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -28,7 +29,18 @@ abstract class AppDatabase : RoomDatabase() {
         fun crear(context: Context): AppDatabase =
             Room.databaseBuilder(context, AppDatabase::class.java, "ventas.db")
                 .addCallback(DatosIniciales)
+                .addMigrations(MIGRACION_1_2)
                 .build()
+
+        /**
+         * v2: el usuario del administrador pasó de "digitador" a "admin".
+         * Así las apps ya instaladas no tienen que borrar sus datos.
+         */
+        val MIGRACION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("UPDATE usuarios SET usuario = 'admin' WHERE usuario = 'digitador'")
+            }
+        }
     }
 }
 
@@ -37,7 +49,7 @@ abstract class AppDatabase : RoomDatabase() {
  * Usuarios de demostración (usuario / clave):
  *   vendedor1 / venta123   -> Vendedor
  *   vendedor2 / venta123   -> Vendedor
- *   digitador / revisa123  -> Administrador
+ *   admin     / revisa123  -> Administrador
  */
 private object DatosIniciales : RoomDatabase.Callback() {
     override fun onCreate(db: SupportSQLiteDatabase) {
@@ -51,7 +63,7 @@ private object DatosIniciales : RoomDatabase.Callback() {
         listOf(
             arrayOf("vendedor1", "venta123", "Camila Rojas", Roles.VENDEDOR),
             arrayOf("vendedor2", "venta123", "Diego Muñoz", Roles.VENDEDOR),
-            arrayOf("digitador", "revisa123", "Valentina Soto", Roles.DIGITADOR)
+            arrayOf("admin", "revisa123", "Valentina Soto", Roles.DIGITADOR)
         ).forEach {
             db.execSQL("INSERT INTO usuarios (usuario, clave, nombre, rol) VALUES (?, ?, ?, ?)", it)
         }

@@ -15,7 +15,7 @@ Login ─┬─ 1. Vendedor ──── Registrar venta ──── Enviar ven
 | Perfil | Usuario | Contraseña |
 |---|---|---|
 | Vendedor | `vendedor1` / `vendedor2` | `venta123` |
-| Administrador | `digitador` | `revisa123` |
+| Administrador | `admin` | `revisa123` |
 
 Credenciales ficticias, cargadas al crear la base (`AppDatabase.kt`).
 
