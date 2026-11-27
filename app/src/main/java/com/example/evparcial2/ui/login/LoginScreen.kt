@@ -2,12 +2,14 @@ package com.example.evparcial2.ui.login
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -20,81 +22,104 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.evparcial2.EvParcialApp
+import com.example.evparcial2.data.local.UsuarioEntity
+import com.example.evparcial2.ui.comun.aplicacion
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+data class LoginUiState(
+    val usuario: String = "",
+    val clave: String = "",
+    val error: String? = null,
+    val cargando: Boolean = false,
+    val ingresado: UsuarioEntity? = null
+)
+
+class LoginViewModel(private val app: EvParcialApp) : ViewModel() {
+    private val _estado = MutableStateFlow(LoginUiState())
+    val estado = _estado.asStateFlow()
+
+    fun onUsuario(valor: String) = _estado.update { it.copy(usuario = valor, error = null) }
+    fun onClave(valor: String) = _estado.update { it.copy(clave = valor, error = null) }
+
+    fun ingresar() {
+        val actual = _estado.value
+        if (actual.usuario.isBlank() || actual.clave.isBlank()) {
+            _estado.update { it.copy(error = "Ingresa usuario y contraseña") }
+            return
+        }
+        _estado.update { it.copy(cargando = true) }
+        viewModelScope.launch {
+            val usuario = app.repositorio.login(actual.usuario, actual.clave)
+            if (usuario == null) {
+                _estado.update { it.copy(cargando = false, error = "Usuario o contraseña incorrectos") }
+            } else {
+                app.iniciarSesion(usuario)
+                _estado.update { LoginUiState(ingresado = usuario) }
+            }
+        }
+    }
+
+    fun navegacionHecha() = _estado.update { it.copy(ingresado = null) }
+}
 
 @Composable
-fun LoginScreen(
-    onLoginExitoso: () -> Unit,
-    viewModel: LoginViewModel = viewModel()
-) {
-    val uiState by viewModel.uiState.collectAsState()
+fun LoginScreen(onIngreso: (UsuarioEntity) -> Unit) {
+    val app = aplicacion()
+    val vm: LoginViewModel = viewModel(factory = viewModelFactory { initializer { LoginViewModel(app) } })
+    val estado by vm.estado.collectAsState()
 
-    LaunchedEffect(uiState.autenticado) {
-        if (uiState.autenticado) {
-            onLoginExitoso()
-            viewModel.onNavegacionRealizada()
+    LaunchedEffect(estado.ingresado) {
+        estado.ingresado?.let {
+            onIngreso(it)
+            vm.navegacionHecha()
         }
     }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .safeDrawingPadding()
             .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
-            text = "Suela Urbana",
-            style = MaterialTheme.typography.titleLarge
-        )
-
-        Text(text = "Registro de ventas")
+        Text("Registro y validación de ventas", style = MaterialTheme.typography.headlineSmall)
+        Text("Inicia sesión con tu perfil", style = MaterialTheme.typography.bodyMedium)
+        Spacer(Modifier.height(24.dp))
 
         OutlinedTextField(
-            value = uiState.usuario,
-            onValueChange = viewModel::onUsuarioChange,
+            value = estado.usuario,
+            onValueChange = vm::onUsuario,
             label = { Text("Usuario") },
             singleLine = true,
-            isError = uiState.usuarioError != null,
-            supportingText = {
-                Text(uiState.usuarioError ?: "")
-            },
             modifier = Modifier.fillMaxWidth()
         )
-
         OutlinedTextField(
-            value = uiState.clave,
-            onValueChange = viewModel::onClaveChange,
+            value = estado.clave,
+            onValueChange = vm::onClave,
             label = { Text("Contraseña") },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Password
-            ),
-            isError = uiState.claveError != null,
-            supportingText = {
-                Text(uiState.claveError ?: "")
-            },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            isError = estado.error != null,
+            supportingText = { estado.error?.let { Text(it) } },
             modifier = Modifier.fillMaxWidth()
         )
-
+        Spacer(Modifier.height(8.dp))
         Button(
-            onClick = viewModel::iniciarSesion,
+            onClick = vm::ingresar,
+            enabled = !estado.cargando,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = "Ingresar")
+            if (estado.cargando) CircularProgressIndicator(Modifier.height(20.dp)) else Text("Ingresar")
         }
-
-        uiState.mensaje?.let { mensaje ->
-            Text(
-                text = mensaje,
-                color = MaterialTheme.colorScheme.error
-            )
-        }
-
-        Text(
-            text = "Usuario de prueba: ${LoginViewModel.USUARIO_PRUEBA} / ${LoginViewModel.CLAVE_PRUEBA}",
-            style = MaterialTheme.typography.labelSmall
-        )
     }
 }

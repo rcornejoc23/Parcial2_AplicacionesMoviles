@@ -1,4 +1,4 @@
-package com.example.evparcial2.ui.venta
+package com.example.evparcial2.ui.vendedor
 
 import android.annotation.SuppressLint
 import androidx.camera.core.CameraSelector
