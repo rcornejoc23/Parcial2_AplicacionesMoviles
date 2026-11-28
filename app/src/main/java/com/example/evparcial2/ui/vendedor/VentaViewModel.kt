@@ -1,12 +1,14 @@
 package com.example.evparcial2.ui.vendedor
 
 import android.net.Uri
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.evparcial2.EvParcialApp
 import com.example.evparcial2.data.DatosVenta
 import com.example.evparcial2.data.local.EstadoVenta
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -38,17 +40,24 @@ class VentaViewModel(
         if (ventaId != null) cargarVenta(ventaId)
     }
 
-    /** GET /users: trae los clientes ficticios de la API y los deja en Room. */
+    /**
+     * Actualiza los catálogos del formulario en paralelo:
+     * clientes desde jsonplaceholder (GET /users) y convenios desde el microservicio (GET /api/convenios).
+     */
     fun sincronizarClientes() {
         _uiState.update { it.copy(sincronizandoClientes = true) }
         viewModelScope.launch {
-            val resultado = repo.sincronizarClientes()
-            _uiState.update {
-                it.copy(
-                    sincronizandoClientes = false,
-                    mensaje = if (resultado.isFailure) "Sin conexión: se usan los clientes guardados" else it.mensaje
-                )
+            val clientes = async { repo.sincronizarClientes() }
+            val convenios = async { repo.sincronizarConvenios() }
+            val sinClientes = clientes.await().onFailure { Log.w(TAG, "GET /users falló", it) }.isFailure
+            val sinConvenios = convenios.await().onFailure { Log.w(TAG, "GET /api/convenios falló", it) }.isFailure
+            val aviso = when {
+                sinClientes && sinConvenios -> "Sin conexión: se usan los clientes y convenios guardados"
+                sinClientes -> "Sin conexión con la API: se usan los clientes guardados"
+                sinConvenios -> "Microservicio no disponible: se usan los convenios guardados"
+                else -> null
             }
+            _uiState.update { it.copy(sincronizandoClientes = false, mensaje = aviso ?: it.mensaje) }
         }
     }
 
@@ -270,5 +279,6 @@ class VentaViewModel(
 
     companion object {
         val CODIGO_VALIDO = Regex("^[A-Z0-9]{6,10}$")
+        private const val TAG = "VentaViewModel"
     }
 }

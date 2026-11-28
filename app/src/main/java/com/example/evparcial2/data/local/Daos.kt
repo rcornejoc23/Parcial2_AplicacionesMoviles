@@ -86,6 +86,12 @@ interface CatalogoDao {
 
     @Query("SELECT * FROM convenios WHERE id = :id")
     suspend fun convenio(id: Long): ConvenioEntity?
+
+    @Insert
+    suspend fun insertarConvenio(convenio: ConvenioEntity): Long
+
+    @Update
+    suspend fun actualizarConvenio(convenio: ConvenioEntity)
 }
 
 @Dao

@@ -17,6 +17,11 @@ android {
         versionCode = 1
         versionName = "1.0"
 
+        // Microservicio Ktor (GestionVentas-API). 10.0.2.2 es el computador visto desde el emulador.
+        // Para un teléfono real: ./gradlew assembleDebug -PurlMicroservicio=http://<IP-del-PC>:8080/
+        val urlMicroservicio = providers.gradleProperty("urlMicroservicio").getOrElse("http://10.0.2.2:8080/")
+        buildConfigField("String", "URL_MICROSERVICIO", "\"$urlMicroservicio\"")
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -33,6 +38,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -57,7 +63,7 @@ dependencies {
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.view)
     implementation(libs.mlkit.barcode.scanning)
-    // API REST (solo GET): clientes ficticios desde jsonplaceholder
+    // API REST (solo GET): jsonplaceholder (clientes) y microservicio propio (convenios)
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
     testImplementation(libs.junit)
