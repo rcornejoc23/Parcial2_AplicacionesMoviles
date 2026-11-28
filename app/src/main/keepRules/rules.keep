@@ -11,4 +11,4 @@
 #   public *;
 #}
 # Gson lee los DTO de la API por reflexión: no deben renombrarse ni eliminarse
--keep class com.example.evparcial2.data.remote.** { *; }
+-keep class com.example.evparcial2.model.remote.** { *; }

@@ -34,6 +34,8 @@ Login ─┬─ 1. Vendedor ──── Registrar venta ──── Enviar ven
 
 Las credenciales son ficticias y se cargan al crear la base (`AppDatabase.kt`).
 
+Después del login cada perfil llega a su **menú** (como en el Caso Semestral), con burbujas de novedades: el vendedor ve cuántas ventas le observaron y el administrador cuántas esperan revisión.
+
 ### Vendedor
 - **Mis ventas:** lista de sus ventas con el estado de cada una.
 - **Registrar venta:** cliente, convenio/servicio, fecha, monto, código de autorización, observaciones y **comprobante** (foto con la cámara o desde la galería).
@@ -127,33 +129,37 @@ La llave **no se sube al repositorio** porque el repo es público y cualquiera p
 
 | Tipo | Clase | Qué comprueba |
 |---|---|---|
-| ViewModel | `LoginViewModelTest` | Credenciales correctas inician sesión / contraseña incorrecta muestra error |
-| ViewModel | `BandejaViewModelTest` | Por defecto solo *En revisión* / búsqueda combinada con filtro |
-| Vista | `LoginScreenTest` | Ingresar sin datos muestra error y no navega |
-| Vista | `TarjetaVentaTest` | La tarjeta muestra los datos y responde al toque |
+| ViewModel | `LoginViewModelTest` | Credenciales correctas inician sesión / contraseña incorrecta muestra error / campos vacíos marcan "Campo obligatorio" / el repositorio distingue usuario inexistente |
+| ViewModel | `AdminListaViewModelTest` | Por defecto solo *En revisión* / búsqueda combinada con filtro |
+| Vista | `LoginScreenTest` | Ingresar sin datos marca ambos campos y no navega |
+| Vista | `VentaItemCardTest` | La tarjeta muestra los datos y responde al botón *Ver detalle* |
 | Unitaria | `RutTest` | Dígito verificador del RUT |
 
 ## Estructura
 
+Organizada igual que el Caso Semestral: cada entidad con su DAO en `model/`, un repositorio por área en `model/data/repository/` y cada pantalla con su `ViewModel`, `UiState` y `UiError` en `ui/`.
+
 ```
 com.example.evparcial2/
-├── EvParcialApp.kt              Repositorio y sesión del usuario
 ├── MainActivity.kt
-├── data/
-│   ├── VentasRepository.kt      Único acceso a datos (Room + API + microservicio)
-│   ├── Rut.kt                   RUT ficticio con dígito verificador
-│   ├── local/                   Entidades, DAOs, estados y AppDatabase (Room)
-│   └── remote/
-│       ├── ClientesApi.kt       jsonplaceholder: GET /users y /users/{id}
-│       └── CatalogoApi.kt       Microservicio: GET /api/convenios y /api/convenios/{id}
+├── metodosAux/                  Rut ficticio, formato de pesos/fechas y validaciones
+├── utils/                       CameraPermissionHelper
+├── model/
+│   ├── usuario/ cliente/ convenio/ estado/ venta/ historial/ comision/
+│   │                            Entity + Dao de cada tabla (Room)
+│   ├── remote/                  RetrofitInstance, ClientesApi (jsonplaceholder) y CatalogoApi (microservicio)
+│   └── data/
+│       ├── local/AppDatabase.kt Base Room, datos iniciales y migraciones
+│       └── repository/          Login, Venta, Cliente, Convenio y Comision
 └── ui/
-    ├── login/                   Login con perfiles
-    ├── navegacion/              Rutas según el rol
-    ├── vendedor/                Mis ventas, formulario, QrScanner
-    ├── digitador/               Ventas recibidas con filtro y búsqueda
+    ├── login/                   LoginScreen, LoginViewModel, LoginUiState, LoginUiError, LoginResult
+    ├── navigation/AppNav.kt     Rutas con el id del usuario (los ViewModel lo leen del SavedStateHandle)
+    ├── vendedor/                Menú del vendedor, lista/ y form/ (registrar o corregir venta)
+    ├── administrador/           Menú del administrador y lista/ de ventas recibidas
     ├── detalle/                 Detalle, validación e historial
     ├── comisiones/              Comisiones simuladas
-    ├── comun/                   Componentes compartidos
+    ├── camera/                  Lector QR (CameraX + ML Kit)
+    ├── componentes/             Encabezado, tarjeta de venta, opciones de menú, snackbar, etc.
     └── theme/                   Tema "Gestión de Ventas"
 ```
 
