@@ -7,7 +7,7 @@ App Android para registrar ventas con su comprobante y validarlas. Hecha con Kot
 
 | Contenido de la entrega | Dónde está |
 |---|---|
-| Código fuente de la app móvil | Este repositorio: https://github.com/rcornejoc23/Parcial2_AplicacionesMoviles |
+| Código fuente de la app móvil | Este repositorio: https://github.com/rcornejoc23/Parcial3_AplicacionesMoviles |
 | Código fuente del microservicio | https://github.com/rcornejoc23/GestionVentas-API |
 | APK firmado y llave `.jks` | Archivo de la evaluación (la llave no se sube al repositorio, ver [punto 6](#6-captura-del-apk-firmado-y-jks)) |
 
