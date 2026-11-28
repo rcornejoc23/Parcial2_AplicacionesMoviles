@@ -157,8 +157,8 @@ fun VentaFormScreen(
 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    if (uiState.sincronizandoClientes) "Actualizando clientes desde la API…"
-                    else "${clientes.size} clientes disponibles",
+                    if (uiState.sincronizandoClientes) "Actualizando clientes y convenios…"
+                    else "${clientes.size} clientes · ${convenios.size} convenios",
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.weight(1f)
                 )

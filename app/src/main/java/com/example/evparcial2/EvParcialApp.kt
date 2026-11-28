@@ -4,6 +4,7 @@ import android.app.Application
 import com.example.evparcial2.data.VentasRepository
 import com.example.evparcial2.data.local.AppDatabase
 import com.example.evparcial2.data.local.UsuarioEntity
+import com.example.evparcial2.data.remote.CatalogoApi
 import com.example.evparcial2.data.remote.ClientesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,7 +21,7 @@ class EvParcialApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        repositorio = VentasRepository(AppDatabase.crear(this), ClientesApi.crear())
+        repositorio = VentasRepository(AppDatabase.crear(this), ClientesApi.crear(), CatalogoApi.crear())
     }
 
     fun iniciarSesion(usuario: UsuarioEntity) {

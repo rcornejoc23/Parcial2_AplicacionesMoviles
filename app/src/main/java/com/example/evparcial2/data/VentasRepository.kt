@@ -4,11 +4,13 @@ import androidx.room.withTransaction
 import com.example.evparcial2.data.local.AppDatabase
 import com.example.evparcial2.data.local.ClienteEntity
 import com.example.evparcial2.data.local.ComisionEntity
+import com.example.evparcial2.data.local.ConvenioEntity
 import com.example.evparcial2.data.local.EstadoVenta
 import com.example.evparcial2.data.local.HistorialEntity
 import com.example.evparcial2.data.local.UsuarioEntity
 import com.example.evparcial2.data.local.VentaEntity
 import com.example.evparcial2.data.remote.ClienteRemotoDto
+import com.example.evparcial2.data.remote.CatalogoApi
 import com.example.evparcial2.data.remote.ClientesApi
 import kotlin.math.roundToLong
 
@@ -30,7 +32,8 @@ data class DatosVenta(
  */
 class VentasRepository(
     private val db: AppDatabase,
-    private val api: ClientesApi
+    private val api: ClientesApi,
+    private val catalogoApi: CatalogoApi
 ) {
 
     private val ventas = db.ventaDao()
@@ -81,6 +84,31 @@ class VentasRepository(
             empresa = dto.empresa?.nombre
         )
         if (existente == null) catalogo.insertarCliente(datos) else catalogo.actualizarCliente(datos)
+    }
+
+    // ---------- Microservicio propio: catálogo de convenios (solo GET) ----------
+
+    /**
+     * GET /api/convenios: trae los convenios y sus comisiones y los deja en Room.
+     * Los ids coinciden con los datos iniciales, así que los existentes se actualizan
+     * y los nuevos se agregan. Sin conexión la app sigue con los convenios guardados.
+     */
+    suspend fun sincronizarConvenios(): Result<Int> = runCatching {
+        val remotos = catalogoApi.listarConvenios()
+        db.withTransaction {
+            remotos.forEach { dto ->
+                val datos = ConvenioEntity(
+                    id = dto.id,
+                    nombre = dto.nombre,
+                    categoria = dto.categoria,
+                    descripcion = dto.descripcion,
+                    porcentajeComision = dto.porcentajeComision
+                )
+                if (catalogo.convenio(dto.id) == null) catalogo.insertarConvenio(datos)
+                else catalogo.actualizarConvenio(datos)
+            }
+        }
+        remotos.size
     }
 
     suspend fun login(usuario: String, clave: String): UsuarioEntity? =
