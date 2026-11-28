@@ -12,7 +12,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.evparcial2"
-        minSdk = 37
+        minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
