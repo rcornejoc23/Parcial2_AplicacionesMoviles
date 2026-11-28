@@ -1,6 +1,6 @@
 package com.example.evparcial2
 
-import com.example.evparcial2.data.Rut
+import com.example.evparcial2.metodosAux.Rut
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
