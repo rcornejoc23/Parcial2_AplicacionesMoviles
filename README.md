@@ -119,9 +119,13 @@ Sin conexión, la app sigue funcionando con los datos guardados en Room y muestr
 
 La APK de release se firma con la llave `Firma.jks` (*Build → Generate Signed App Bundle / APK → APK*).
 
-| APK firmado | Llave .jks |
-|---|---|
-| ![APK firmado](docs/apk-firmado.png) | ![Llave jks](docs/llave-jks.png) |
+**APK firmado:** `apksigner` confirma que `GestionVentas-app-release.apk` está firmada (esquema v2) con el certificado de Renato Cornejo (RSA 2048).
+
+![Verificación de la firma del APK con apksigner](docs/apk-firmado.png)
+
+**Llave .jks:** `keytool` muestra el almacén `Firma.jks` (PKCS12) con la entrada `key0`. Sin la contraseña no muestra el certificado, por eso la cadena aparece en 0.
+
+![Contenido del almacén Firma.jks con keytool](docs/llave-jks.png)
 
 La llave **no se sube al repositorio** porque el repo es público y cualquiera podría firmar apps con ella. Se entrega junto con la APK en el archivo de la evaluación.
 
